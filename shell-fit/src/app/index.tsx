@@ -1,13 +1,11 @@
 import * as Device from 'expo-device';
+import { useRouter } from 'expo-router';
 import { View, Text, ScrollView, StyleSheet, Pressable } from 'react-native';
 import { useState, useEffect } from 'react';
+import { SectionCard } from '@/components/section-card';
+import { Colors } from '@/constants/theme';
 
-// import { AnimatedIcon } from '@/components/animated-icon';
-// import { HintRow } from '@/components/hint-row';
-// import { ThemedText } from '@/components/themed-text';
-// import { ThemedView } from '@/components/themed-view';
-// import { WebBadge } from '@/components/web-badge';
-// import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+const router = useRouter();
 
 export default function HomeScreen() {
 	return (
@@ -28,32 +26,34 @@ export default function HomeScreen() {
 			</View>
 
 			{/* Your Wardrobe section */}
-			<View style={styles.section}>
-				{/* Text section */}
-				<Text style={styles.heading}>Your Wardrobe</Text>
-				<Text style={styles.description}>Manage and browse your clothing collection.</Text>
-				{/* View Wardrobe interactable section */}
-				<Pressable style={styles.button}>
-					<Text style={styles.buttonText}>View Wardrobe</Text>
-				</Pressable>
-			</View>
+			<SectionCard
+				title="Your Wardrobe"
+				description="Manage and browse your clothing collection."
+				buttonLabel="View Wardrobe"
+				imageUrl="https://images.unsplash.com/photo-1490481651871-ab68de25d43d?w=800"
+				onPress={() => {
+					console.log("Opening wardrobe...");
+					router.push('/wardrobe');
+				}}
+			/>
 
 			{/* Outfit Creation section */}
-			<View style={styles.section}>
-				{/* Text section */}
-				<Text style={styles.heading}>Create an Outfit</Text>
-				<Text style={styles.description}>Experiment with different combinations.</Text>
-				{/* Interactable section */}
-				<Pressable style={styles.button}>
-					<Text style={styles.buttonText}>Start Creating</Text>
-				</Pressable>
-			</View>
+			<SectionCard
+				title="Create an Outfit"
+				description="Experiment with different combinations."
+				buttonLabel="Start Creating"
+				imageUrl="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=800"
+				onPress={() => console.log("Redirecting to outfit generator...")}
+			/>
 
 			{/* Recently Saved section */}
-			<View style={styles.section}>
-				<Text style={styles.heading}>Recently Saved</Text>
-				<Text style={styles.description}>Your saved outfits will appear here.</Text>
-			</View>
+			<SectionCard
+				title="Recently Saved"
+				description="Revisit your favourite outfit combinations."
+				buttonLabel="View Saved Outfits"
+				imageUrl="https://images.unsplash.com/photo-1483985988355-763728e1935b?w=800"
+				onPress={() => console.log("Checking saved outfits...")}
+			/>
 		</ScrollView>
 	)
 }
@@ -62,7 +62,7 @@ export default function HomeScreen() {
 const styles = StyleSheet.create({
 	container: {
 		flex: 1,
-		backgroundColor: '#f1f7ed',
+		backgroundColor: Colors.light.background,
 		paddingHorizontal: 20,
 	},
 	header: {
@@ -72,11 +72,11 @@ const styles = StyleSheet.create({
 	title: {
 		fontSize: 28,
 		fontWeight: 'bold',
-		color: '#243e36',
+		color: Colors.light.text,
 	},
 	subtitle: {
 		fontSize: 14,
-		color: '#7ca982',
+		color: Colors.light.primary,
 		marginTop: 5,
 	},
 	welcome: {
@@ -85,28 +85,6 @@ const styles = StyleSheet.create({
 	heading: {
 		fontSize: 20,
 		fontWeight: '600',
-		color: '#243e36',
-	},
-	section: {
-		backgroundColor: '#e0eec6',
-		padding: 20,
-		borderRadius: 15,
-		marginBottom: 20,
-	},
-	description: {
-		fontSize: 14,
-		color: '#243e36',
-		marginTop: 8,
-		marginBottom: 15,
-	},
-	button: {
-		backgroundColor: '#7ca982',
-		padding: 12,
-		borderRadius: 10,
-		alignItems: 'center',
-	},
-	buttonText: {
-		color: '#f1f7ed',
-		fontWeight: '600',
-	},
+		color: Colors.light.text,
+	}
 });

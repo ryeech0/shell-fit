@@ -14,5 +14,8 @@ export default function TabLayout() {
 			<AnimatedSplashOverlay />
 			<AppTabs />
 		</ThemeProvider>
+
+		// Tabs
+		<Tabs></Tabs>
 	);
 }
