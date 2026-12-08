@@ -1,21 +1,49 @@
-import { DarkTheme, DefaultTheme, ThemeProvider } from 'expo-router';
-import * as SplashScreen from 'expo-splash-screen';
-import { useColorScheme } from 'react-native';
+import { Tabs } from 'expo-router';
+import { Colors } from '@/constants/theme';
 
-import { AnimatedSplashOverlay } from '@/components/animated-icon';
-import AppTabs from '@/components/app-tabs';
-
-SplashScreen.preventAutoHideAsync();
-
-export default function TabLayout() {
-	const colorScheme = useColorScheme();
+export default function RootLayout() {
 	return (
-		<ThemeProvider value={colorScheme === 'dark' ? DarkTheme : DefaultTheme}>
-			<AnimatedSplashOverlay />
-			<AppTabs />
-		</ThemeProvider>
+	<Tabs
+		screenOptions={{
+			headerShown: false,
 
-		// Tabs
-		<Tabs></Tabs>
+			tabBarActiveTintColor: Colors.light.text,
+			tabBarInactiveTintColor: '#7ca982',
+
+			tabBarStyle: {
+				backgroundColor: Colors.light.background,
+				borderTopColor: Colors.light.secondary,
+				height: 65,
+				paddingTop: 8,
+				paddingBottom: 8,
+			},
+
+			tabBarLabelStyle: {
+				fontSize: 12,
+				fontWeight: '600',
+			},
+		}}
+	>
+		<Tabs.Screen
+			name="index"
+			options={{
+				title: 'Home',
+			}}
+		/>
+
+		<Tabs.Screen
+			name="wardrobe"
+			options={{
+				title: 'Wardrobe',
+			}}
+		/>
+
+		<Tabs.Screen
+			name="create"
+			options={{
+				title: 'Create',
+			}}
+		/>
+	</Tabs>
 	);
 }

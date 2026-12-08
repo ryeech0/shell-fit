@@ -5,9 +5,9 @@ import { useState, useEffect } from 'react';
 import { SectionCard } from '@/components/section-card';
 import { Colors } from '@/constants/theme';
 
-const router = useRouter();
 
 export default function HomeScreen() {
+	const router = useRouter();
 	return (
 		// The big page container
 		<ScrollView style={styles.container}>
