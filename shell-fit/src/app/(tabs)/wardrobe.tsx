@@ -1,7 +1,9 @@
+import { useRouter } from 'expo-router';
 import { View, Text, ScrollView, StyleSheet, Pressable } from 'react-native';
 import { Colors } from '@/constants/theme';
 
 export default function WardrobeScreen() {
+    const router = useRouter();
     return (
         // The big container
         <ScrollView style={styles.container}>
@@ -19,7 +21,7 @@ export default function WardrobeScreen() {
             </View>
 
             {/* Empty state */}
-            <View style={styles.emptyDescription}>
+            <View style={styles.emptyState}>
                 <Text style={styles.emptyTitle}>Your wardrobe is empty</Text>
 
                 <Text style={styles.emptyDescription}>
@@ -27,7 +29,13 @@ export default function WardrobeScreen() {
                 first clothing item.
                 </Text>
 
-                <Pressable style={styles.button}>
+                <Pressable 
+                    style={styles.button}
+                    onPress={() => {
+                        console.log('Add Clothing pressed');
+                        router.push('/add-clothing');
+                    }}
+                >
                     <Text style={styles.buttonText}>+ Add Clothing</Text>
                 </Pressable>
             </View>

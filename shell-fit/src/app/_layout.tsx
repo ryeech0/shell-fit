@@ -1,49 +1,10 @@
-import { Tabs } from 'expo-router';
-import { Colors } from '@/constants/theme';
+import { Stack } from 'expo-router';
 
 export default function RootLayout() {
-	return (
-	<Tabs
-		screenOptions={{
-			headerShown: false,
-
-			tabBarActiveTintColor: Colors.light.text,
-			tabBarInactiveTintColor: '#7ca982',
-
-			tabBarStyle: {
-				backgroundColor: Colors.light.background,
-				borderTopColor: Colors.light.secondary,
-				height: 65,
-				paddingTop: 8,
-				paddingBottom: 8,
-			},
-
-			tabBarLabelStyle: {
-				fontSize: 12,
-				fontWeight: '600',
-			},
-		}}
-	>
-		<Tabs.Screen
-			name="index"
-			options={{
-				title: 'Home',
-			}}
-		/>
-
-		<Tabs.Screen
-			name="wardrobe"
-			options={{
-				title: 'Wardrobe',
-			}}
-		/>
-
-		<Tabs.Screen
-			name="create"
-			options={{
-				title: 'Create',
-			}}
-		/>
-	</Tabs>
-	);
+    return (
+        <Stack screenOptions={{ headerShown: false }}>
+            <Stack.Screen name="(tabs)" />
+            <Stack.Screen name="add-clothing" />
+        </Stack>
+    );
 }
